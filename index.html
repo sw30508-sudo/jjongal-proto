@@ -321,7 +321,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .pfoot{position:absolute;left:0;right:0;bottom:0;padding:12px 20px var(--pb);background:rgba(255,255,255,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.2);z-index:22;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s ease-out,transform .3s cubic-bezier(.2,0,0,1)}
 .pfoot.on{opacity:1;transform:none;pointer-events:auto}
 .pqh{margin:0 0 10px!important;text-align:center;font-weight:500;font-size:13px;line-height:1.4;color:#6a7688}.pqh[hidden]{display:none}
-.pqr{display:flex;gap:12px}.pqr #pDn{flex:0 0 104px}.pqr #pGo{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}#pGo .lk{display:none}#pGo.lock .lk{display:block}#pGo.lock{background:#ffb37f!important}
+.pqr{display:flex;gap:12px}.pqr #pDn{flex:0 0 104px}.pqr #pGo{flex:1;display:flex;align-items:center;justify-content:center;gap:6px}#pGo .lk{display:none}#pGo.lock .lk{display:block}
 .lsb.v{flex-direction:column}.lsb.v .btn{flex:none}
 /* ---------- live chat ---------- */
 #play{background:#fff;--ct:max(calc(var(--top) + 64px),calc(var(--ph) - 496px))}
@@ -1000,7 +1000,7 @@ html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
         <li>문제 4종은 Figma 그대로예요. <b>객관식</b>(누르면 바로 채점), <b>단어 맞추기</b>(누른 순서대로 빈칸에 들어가고, 채운 단어를 누르면 빠져요), <b>빈칸 채우기</b>(키보드가 카드와 함께 올라와요, return으로 제출. 틀리면 내가 쓴 문장이 말풍선으로 남고, 쫑알이가 정답과 이유를 알려준 뒤 같은 문제가 다시 나와요), <b>따라 말하기</b>(마이크를 누르면 듣는 중 상태로 바뀌고 문장이 앞에서부터 진해져요).</li>
         <li>틀리면 카드가 흔들리고, 첫 오답부터 카드 아래에 <b>힌트 문구</b>(예: don't 뒤에는 동사 원형이 와요)가 주황 글씨로 남아요. 다시 고를 수 있어요. 북마크는 <b>맞힌 문장 말풍선에만</b> 있어요(문제 카드·틀린 문장에는 없어요). 따라 말하기는 프로토타입이라 누르면 성공으로 처리돼요.</li>
         <li>상단 진행 바는 문제를 하나 끝낼 때마다 4분의 1씩 차요. 다 끝내면 버튼 자리를 먼저 비워 두고, 쫑알이 마무리 말이 다 나온 뒤에 <b>'실전 대화하기'</b>가 나타나요.</li>
-        <li><b>요금제별 실전 버튼</b>(12/8 확정): 버튼 옆에 퀴즈만 하고 나가는 '완료'가 항상 있어요. Standard는 안내 없음. Lite는 '이번 달 남은 실전 N회' → 월 소진 후 '오늘 남은 실전 1회' → 오늘도 다 쓰면 '내일 다시 열려요'+🔒(탭하면 '무제한으로 업그레이드'/'내일 할게요' 시트, 업그레이드는 멤버십 페이지 1개월 ₩9,900 선택 상태로). 무료는 '무료 실전 2번 중 N번 남았어요' → 다 쓰면 🔒(탭하면 '요금제 보기'/'퀴즈만 할게요'). 횟수는 실전 로딩이 끝나 대화가 시작될 때 차감해서, 로딩 중에 나가면 차감되지 않아요. 오른쪽 패널의 요금제·남은 실전으로 케이스를 바꿔 볼 수 있어요.</li>
+        <li><b>요금제별 실전 버튼</b>(12/8 확정): 버튼 옆에 퀴즈만 하고 나가는 '완료'가 항상 있어요. Standard는 안내 없음. Lite는 '이번 달 남은 실전 N회' → 월 소진 후 '오늘 남은 실전 1회' → 오늘도 다 쓰면 '내일 다시 열려요'+🔒. 무료는 '무료 실전 2번 중 N번 남았어요' → 다 쓰면 🔒. 잠긴 버튼을 누르면 시트 없이 바로 멤버십 페이지로 가요(12/8 Jinpyo, Lite는 1개월 ₩9,900 선택 상태). 잠겼을 때는 쫑알이 마무리 말 마지막 줄도 구독 유도로 바뀌어요. 횟수는 실전 로딩이 끝나 대화가 시작될 때 차감해서, 로딩 중에 나가면 차감되지 않아요. 오른쪽 패널의 요금제·남은 실전으로 케이스를 바꿔 볼 수 있어요.</li>
         <li>내 말풍선 옆 북마크는 학습노트 저장이에요. 문제 카드의 ? 는 힌트 토스트를 띄워요(힌트 문구는 제 제안이에요).</li>
         <li>X는 <b>'연습을 그만할까요?'</b> 확인 시트를 띄우고, 나가기를 누르면 홈으로 가요. Figma 내용은 '팔찌 구매 거절하기'만 있어서, 다른 상황은 결과 화면의 추천 표현 2개로 따라 말하기만 만들어 뒀어요.</li>
       </ul></section>
@@ -1443,7 +1443,7 @@ function useCredit(){if(PL.plan==='free')PL.free=Math.max(0,PL.free-1);else if(P
 function pLock(on){$('#pLock').classList.toggle('on',!!on);$('#pLDim').classList.toggle('on',!!on);if(!on)return;const f=on==='free';
   $('#pLt').textContent=f?'무료 실전을 모두 썼어요':'오늘 실전을 모두 했어요';$('#pLs').textContent=f?'구독하면 매일 실전 대화를 할 수 있어요':'내일 오전 0시에 다시 열려요';
   $('#pLB').textContent=f?'요금제 보기':'무제한으로 업그레이드';$('#pLA').textContent=f?'퀴즈만 할게요':'내일 할게요';$('#pLock').dataset.k=on}
-$('#pGo').onclick=()=>{PL.from=false;const S=plState();if(S.lock){pLock(S.lock);return}PG++;startPlay('표현 연습 후 실전')};
+$('#pGo').onclick=()=>{PL.from=false;const S=plState();if(S.lock){document.querySelectorAll('#member .mpl').forEach(x=>x.classList.toggle('on',x.dataset.plan===(S.lock==='lite'?'m':'y')));PL.from=true;$('#member .mbs').scrollTop=0;push('member');return}PG++;startPlay('표현 연습 후 실전')};
 $('#pLDim').onclick=$('#pLA').onclick=()=>pLock(false);
 $('#pLB').onclick=()=>{const k=$('#pLock').dataset.k;pLock(false);document.querySelectorAll('#member .mpl').forEach(x=>x.classList.toggle('on',x.dataset.plan===(k==='lite'?'m':'y')));PL.from=true;$('#member .mbs').scrollTop=0;push('member')};
 $('#pDn').onclick=()=>{PG++;const P=$('#prac');P.style.transition='opacity .25s';P.style.opacity=0;setTimeout(()=>{P.style.transition='';P.style.opacity='';goHomeQuiet(['prac','brief','result','history','log'])},260)};
