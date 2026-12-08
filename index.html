@@ -1404,7 +1404,7 @@ function typeKey(k){const t=pst&&pst.typing;if(!t||t.c.dataset.done)return;const
   f.textContent=t.v}
 function pWrong(t,v){const q=t.q;t.c.dataset.done=1;pst.typing=null;kb(false);pst.miss=pst.miss||{};const n=pst.miss[pst.i]=(pst.miss[pst.i]||0)+1;
   pT(()=>{t.c.classList.add('out');pT(()=>{const m=document.createElement('div');m.innerHTML=`<div class="mm"><span class="ibm" aria-hidden="true"></span><div class="bub"><b>${esc(q.pre.replace('’',"'"))} ${esc(v)} ${esc(q.post)}</b></div></div>`;t.row.replaceWith(m.firstElementChild);
-    if(n>=2){const co=`아쉬워요. 정답은 ${q.ans}이에요.\n이 문제는 넘어가고 다음 문제로 가 볼게요!`;pT(()=>pAdd(jmH(co)),450);pT(()=>{pst.i++;$('#pProg').style.width=(pst.i/pst.steps.length*100)+'%';if(pst.i<pst.steps.length)pStep();else{const sc=$('#pScroll');sc.style.paddingBottom='calc(var(--pb) + 113px)';pAdd(jmH(pst.end));pT(()=>{renderPFoot();$('#pFoot').classList.add('on');renderPFoot()},jmDur(pst.end))}},450+jmDur(co)+300);return}
+    if(n>=2){const co=`아쉬워요. 정답은 ${q.ans}이에요.\n이 문제는 넘어가고 다음 문제로 가 볼게요!`;pT(()=>pAdd(jmH(co)),450);pT(()=>{pst.i++;$('#pProg').style.width=(pst.i/pst.steps.length*100)+'%';if(pst.i<pst.steps.length)pStep();else{const sc=$('#pScroll');sc.style.paddingBottom='calc(var(--pb) + 113px)';pAdd(jmH(pEnd()));pT(()=>{renderPFoot();$('#pFoot').classList.add('on');renderPFoot()},jmDur(pEnd()))}},450+jmDur(co)+300);return}
     const co=q.coach||`아까워요! 정답은 ${q.ans}이에요. 한 번 더 쳐 볼까요?`;pT(()=>pAdd(jmH(co)),450);pT(()=>pCard(q),450+jmDur(co)+300)},220)},250)}
 function kb(on){const k=$('#pKb'),sc=$('#pScroll'),ch=$('#pChat');if(k.classList.contains('on')===on)return;
   const s0=sc.scrollTop;sc.style.paddingBottom=on?'312px':'';const t=on?sc.scrollHeight-sc.clientHeight:Math.min(s0,sc.scrollHeight-sc.clientHeight);
@@ -1422,7 +1422,7 @@ function pDone(row,q,ms){
     pst.i++;$('#pProg').style.width=(pst.i/pst.steps.length*100)+'%';
     const tp=q.tip?'정답이에요!\n'+q.tip:'';if(tp)pT(()=>pAdd(jmH(tp)),450);const tw=tp?450+jmDur(tp)+700:0;
     if(pst.i<pst.steps.length)pT(()=>pStep(),tw+450);
-    else{pT(()=>{const sc=$('#pScroll');sc.style.paddingBottom='calc(var(--pb) + 113px)';pAdd(jmH(pst.end))},tw+600);pT(()=>{renderPFoot();$('#pFoot').classList.add('on');renderPFoot()},tw+600+jmDur(pst.end))}},220)},ms);
+    else{pT(()=>{const sc=$('#pScroll');sc.style.paddingBottom='calc(var(--pb) + 113px)';pAdd(jmH(pEnd()))},tw+600);pT(()=>{renderPFoot();$('#pFoot').classList.add('on');renderPFoot()},tw+600+jmDur(pEnd()))}},220)},ms);
 }
 $('#pChat').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('img').src=on?IC.bmOn:IC.bm;toast(on?'학습노트에 저장했어요':'북마크를 해제했어요')});
 const pSh=on=>{$('#pSheet').classList.toggle('on',on);$('#pDim').classList.toggle('on',on)};
@@ -1433,6 +1433,8 @@ const PL={plan:'std',free:2,month:27,today:1,pending:false,from:false};
 const LEFTS={free:[['2','2번 남음',()=>{PL.free=2}],['1','1번 남음',()=>{PL.free=1}],['0','다 씀',()=>{PL.free=0}]],lite:[['m','월 27회 남음',()=>{PL.month=27;PL.today=1}],['t','월 소진 · 오늘 1회',()=>{PL.month=0;PL.today=1}],['0','오늘도 다 씀',()=>{PL.month=0;PL.today=0}]]};
 function plState(){if(PL.plan==='free')return PL.free>0?{h:`무료 실전 2번 중 ${PL.free}번 남았어요`}:{h:'',lock:'free'};
   if(PL.plan==='lite')return PL.month>0?{h:`이번 달 남은 실전 ${PL.month}회`}:PL.today>0?{h:'오늘 남은 실전 1회'}:{h:'내일 다시 열려요',lock:'lite'};return{h:''}}
+function pEnd(){const S=plState(),e=pst.end;if(!S.lock)return e;const L=e.split('\n');if(/^이제/.test(L[L.length-1]))L.pop();
+  L.push(S.lock==='lite'?'오늘 실전은 모두 했어요. 무제한으로 업그레이드하면 지금 바로 실전에서 배운 표현을 써 볼 수 있어요!':'무료 실전은 모두 썼어요. 구독하면 지금 바로 실전에서 배운 표현을 써 볼 수 있어요!');return L.join('\n')}
 function renderPFoot(){const S=plState();$('#pQh').textContent=S.h;$('#pQh').hidden=!S.h;$('#pGo').classList.toggle('lock',!!S.lock);$('#pGo').setAttribute('aria-label',S.lock?'실전 대화하기, 잠김':'실전 대화하기');
   if($('#pFoot').classList.contains('on'))$('#pScroll').style.paddingBottom=`calc(var(--pb) + ${S.h?136:113}px)`}
 function renderLeft(){const L=LEFTS[PL.plan];if(!L){$('#sLeft').innerHTML='<button aria-pressed="true" disabled>무제한</button>';return}const cur=PL.plan==='free'?String(PL.free):PL.month>0?'m':PL.today>0?'t':'0';
