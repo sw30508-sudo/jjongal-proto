@@ -53,13 +53,13 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .scr{position:absolute;inset:0;background:#fff;overflow:hidden}
 .scr[hidden]{display:none!important}
 /* status + title bar */
-.sbar{position:absolute;left:0;right:0;top:0;height:50px;padding-top:21px;display:flex;align-items:center;z-index:31;pointer-events:none}
-.small .sbar{height:20px;padding-top:4px}
+.sbar{position:absolute;left:0;right:0;top:0;height:50px;padding-top:21px;display:flex;align-items:flex-start;z-index:31;pointer-events:none}
+.small .sbar{height:20px;padding-top:4px;align-items:center}
 .sbar .t{flex:1;text-align:center;padding:0 6px 0 16px;font:590 17px/22px -apple-system,"SF Pro Text","SF Pro",Inter,sans-serif}
 .small .sbar .t{font-size:13px;line-height:16px;text-align:left;padding-left:18px}
 .sbar .sp{width:124px}
 .small .sbar .sp{width:0}
-.sbar .lv{flex:1;display:flex;gap:7px;align-items:center;justify-content:center;padding:0 16px 0 6px}
+.sbar .lv{flex:1;height:22px;display:flex;gap:7px;align-items:center;justify-content:center;padding:0 16px 0 6px}
 .small .sbar .lv{justify-content:flex-end;transform:scale(.8);transform-origin:right}
 .sbar.w .t{color:#fff}
 .tbar{position:absolute;left:0;right:0;top:0;height:var(--top);z-index:20}
@@ -627,7 +627,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 #note .nth{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 44px);background:#fff;z-index:2}
 #note .nth h1{position:absolute;left:20px;top:calc(var(--top) - 41px);margin:0;font-weight:700;font-size:22px;line-height:1.2;color:#0b1117}
 #note .ntc{position:absolute;left:20px;top:calc(var(--top) + 4px);display:flex;gap:8px}
-#note .ntc button{height:36px;padding:0 16px;border-radius:100px;background:rgba(0,0,0,.08);color:#6a7688;font:500 16px/normal inherit;font-family:inherit;border:0}
+#note .ntc button{height:36px;padding:0 16px;border-radius:100px;background:rgba(0,0,0,.08);color:#6a7688;font-weight:500;font-size:16px;line-height:normal;font-family:inherit;border:0}
 #note .ntc button.on{background:#4a5568;color:#fff}
 #note .nts{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:calc(var(--top) + 68px) 18px calc(var(--gnb) + 40px) 22px}
 #note .nts[hidden]{display:none}#note .nts::-webkit-scrollbar{display:none}
@@ -641,7 +641,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .nsec{margin-bottom:24px;display:flex;flex-direction:column;gap:8px}
 .nsh{display:flex;align-items:center;justify-content:space-between}
 .nsh h4{margin:0;display:flex;gap:6px;font-weight:600;font-size:16px;line-height:normal;color:#4a5568}.nsh h4 em{font-style:normal;color:#ff6b2a}
-.nsh .more{display:flex;align-items:center;gap:3px;border:0;background:none;padding:0;font:500 14px/1.4 inherit;font-family:inherit;color:#6a7688}
+.nsh .more{display:flex;align-items:center;gap:3px;border:0;background:none;padding:0;font-weight:500;font-size:14px;line-height:1.4;font-family:inherit;color:#6a7688}
 .nl{border:1px solid #dfdfdf;border-radius:16px;padding:0 16px}
 .nr{padding:16px 0;border-bottom:1px solid #dfdfdf;display:flex;flex-direction:column;gap:2px}.nr:last-child{border-bottom:0}
 .nr .en{font-weight:500;font-size:16px;line-height:1.4;color:#0b1117}.nr .ko{font-size:14px;line-height:normal;color:#6a7688}
@@ -650,7 +650,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .nic{flex:none;width:16px;height:16px;display:block}.nic.cr{transform:rotate(180deg)}
 .nr.fx .ko{padding-left:22px;line-height:1.4}
 .nbk{display:flex;align-items:center;justify-content:space-between;height:24px;margin-bottom:4px;font-size:15px;line-height:1.2;white-space:nowrap}
-.nbk b{font-weight:600;color:#0b1117}.nbk span{color:#6a7688}.nbk button{border:0;background:none;padding:0;font:500 15px/1.2 inherit;font-family:inherit;color:#d24608}
+.nbk b{font-weight:600;color:#0b1117}.nbk span{color:#6a7688}.nbk button{border:0;background:none;padding:0;font-weight:500;font-size:15px;line-height:1.2;font-family:inherit;color:#d24608}
 .nbr{display:flex;gap:8px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #dfdfdf}
 .nbr .tx{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:4px}
 .nbr .en{font-weight:500;font-size:18px;line-height:1.4;color:#0b1117}.nbr .ko{font-size:14px;line-height:1.4;color:#6a7688}
