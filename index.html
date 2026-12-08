@@ -1000,7 +1000,7 @@ html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
         <li>문제 4종은 Figma 그대로예요. <b>객관식</b>(누르면 바로 채점), <b>단어 맞추기</b>(누른 순서대로 빈칸에 들어가고, 채운 단어를 누르면 빠져요), <b>빈칸 채우기</b>(키보드가 카드와 함께 올라와요, return으로 제출. 틀리면 내가 쓴 문장이 말풍선으로 남고, 쫑알이가 정답과 이유를 알려준 뒤 같은 문제가 다시 나와요), <b>따라 말하기</b>(마이크를 누르면 듣는 중 상태로 바뀌고 문장이 앞에서부터 진해져요).</li>
         <li>틀리면 카드가 흔들리고, 첫 오답부터 카드 아래에 <b>힌트 문구</b>(예: don't 뒤에는 동사 원형이 와요)가 주황 글씨로 남아요. 다시 고를 수 있어요. 북마크는 <b>맞힌 문장 말풍선에만</b> 있어요(문제 카드·틀린 문장에는 없어요). 따라 말하기는 프로토타입이라 누르면 성공으로 처리돼요.</li>
         <li>상단 진행 바는 문제를 하나 끝낼 때마다 4분의 1씩 차요. 다 끝내면 버튼 자리를 먼저 비워 두고, 쫑알이 마무리 말이 다 나온 뒤에 <b>'실전 대화하기'</b>가 나타나요.</li>
-        <li><b>요금제별 실전 버튼</b>(12/8 확정): 버튼 옆에 퀴즈만 하고 나가는 '완료'가 항상 있어요. Standard는 안내 없음. Lite는 '이번 달 남은 실전 N회' → 월 소진 후 '오늘 남은 실전 1회' → 오늘도 다 쓰면 '내일 다시 열려요'+🔒. 무료는 '무료 실전 2번 중 N번 남았어요' → 다 쓰면 🔒. 잠긴 버튼을 누르면 시트 없이 바로 멤버십 페이지로 가요(12/8 Jinpyo, Lite는 1개월 ₩9,900 선택 상태). 잠겼을 때는 쫑알이 마무리 말 마지막 줄도 구독 유도로 바뀌어요. 횟수는 실전 로딩이 끝나 대화가 시작될 때 차감해서, 로딩 중에 나가면 차감되지 않아요. 오른쪽 패널의 요금제·남은 실전으로 케이스를 바꿔 볼 수 있어요.</li>
+        <li><b>요금제별 실전 버튼</b>(12/8 확정): 버튼 옆에 퀴즈만 하고 나가는 '완료'가 항상 있어요. Standard는 안내 없음. Lite는 '이번 달 남은 실전 N회' → 월 소진 후 '오늘 남은 실전 1회' → 오늘도 다 쓰면 'N시간 M분 뒤에 다시 열려요'(기기 시간 밤 12시까지 남은 시간, 1분 단위로 줄어듦)+🔒. 무료는 '무료 실전 2번 중 N번 남았어요' → 다 쓰면 🔒. 잠긴 버튼을 누르면 시트 없이 바로 멤버십 페이지로 가요(12/8 Jinpyo, Lite는 1개월 ₩9,900 선택 상태). 잠겼을 때는 쫑알이 마무리 말 마지막 줄도 구독 유도로 바뀌어요. 횟수는 실전 로딩이 끝나 대화가 시작될 때 차감해서, 로딩 중에 나가면 차감되지 않아요. 오른쪽 패널의 요금제·남은 실전으로 케이스를 바꿔 볼 수 있어요.</li>
         <li>내 말풍선 옆 북마크는 학습노트 저장이에요. 문제 카드의 ? 는 힌트 토스트를 띄워요(힌트 문구는 제 제안이에요).</li>
         <li>X는 <b>'연습을 그만할까요?'</b> 확인 시트를 띄우고, 나가기를 누르면 홈으로 가요. Figma 내용은 '팔찌 구매 거절하기'만 있어서, 다른 상황은 결과 화면의 추천 표현 2개로 따라 말하기만 만들어 뒀어요.</li>
       </ul></section>
@@ -1431,8 +1431,10 @@ $('#pSA').onclick=()=>{PG++;const P=$('#prac');P.style.transition='opacity .25s'
 // ---- 요금제별 실전 버튼 (12/8 Jinpyo 확정: 무료 평생 2번 / Lite 월 30회, 소진 후 하루 1번 / Standard 무제한)
 const PL={plan:'std',free:2,month:27,today:1,pending:false,from:false};
 const LEFTS={free:[['2','2번 남음',()=>{PL.free=2}],['1','1번 남음',()=>{PL.free=1}],['0','다 씀',()=>{PL.free=0}]],lite:[['m','월 27회 남음',()=>{PL.month=27;PL.today=1}],['t','월 소진 · 오늘 1회',()=>{PL.month=0;PL.today=1}],['0','오늘도 다 씀',()=>{PL.month=0;PL.today=0}]]};
+function untilMid(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(1,Math.ceil((m-n)/60000)),h=t/60|0,mm=t%60;return h?(mm?`${h}시간 ${mm}분`:`${h}시간`):`${mm}분`}
+setInterval(()=>{if(screen==='prac'&&PL.plan==='lite'&&$('#pFoot').classList.contains('on'))renderPFoot()},20000);
 function plState(){if(PL.plan==='free')return PL.free>0?{h:`무료 실전 2번 중 ${PL.free}번 남았어요`}:{h:'',lock:'free'};
-  if(PL.plan==='lite')return PL.month>0?{h:`이번 달 남은 실전 ${PL.month}회`}:PL.today>0?{h:'오늘 남은 실전 1회'}:{h:'내일 다시 열려요',lock:'lite'};return{h:''}}
+  if(PL.plan==='lite')return PL.month>0?{h:`이번 달 남은 실전 ${PL.month}회`}:PL.today>0?{h:'오늘 남은 실전 1회'}:{h:untilMid()+' 뒤에 다시 열려요',lock:'lite'};return{h:''}}
 function pEnd(){const S=plState(),e=pst.end;if(!S.lock)return e;const L=e.split('\n');if(/^이제/.test(L[L.length-1]))L.pop();
   L.push(S.lock==='lite'?'오늘 실전은 모두 했어요. 무제한으로 업그레이드하면 지금 바로 실전에서 배운 표현을 써 볼 수 있어요!':'무료 실전은 모두 썼어요. 구독하면 지금 바로 실전에서 배운 표현을 써 볼 수 있어요!');return L.join('\n')}
 function renderPFoot(){const S=plState();$('#pQh').textContent=S.h;$('#pQh').hidden=!S.h;$('#pGo').classList.toggle('lock',!!S.lock);$('#pGo').setAttribute('aria-label',S.lock?'실전 대화하기, 잠김':'실전 대화하기');
