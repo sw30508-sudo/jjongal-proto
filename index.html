@@ -657,7 +657,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .nbr button{width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;flex:none}.nbr button img{width:20px;height:20px}
 #noteAll .body{padding-top:calc(var(--top) + 16px)}
 #noteAll .ngl{font-weight:600;font-size:14px;color:#4a5568;margin:0 0 8px}
-#noteAll .nl{margin-bottom:24px}
+#noteAll .nl{margin-bottom:24px}#noteAll .ntw{margin-bottom:24px}#noteAll .nfl{margin:-8px 0 28px}#noteAll .nfl .nbr:last-child{border-bottom:0}
 #ftk{position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;z-index:21}#ftk[hidden]{display:none}
 #ftk .fth{position:absolute;left:0;right:0;top:0;height:var(--top);background:#fff}
 #ftk .fth h1{position:absolute;left:20px;bottom:15px;margin:0;font-weight:700;font-size:22px;line-height:1.2;color:#0b1117}
@@ -1600,10 +1600,12 @@ function renderNote(){const W=NOTE_W[nW],cur=nW===0,lab=cur?'이번 주 배운 �
   $('#ntMg').onclick=()=>toast('북마크 관리는 프로토타입 범위 밖이에요')}
 function noteTab(t){$('#ntC').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#ntS').hidden=t!=='r';$('#ntB').hidden=t!=='b';(t==='r'?$('#ntS'):$('#ntB')).scrollTop=0}
 $('#ntC').addEventListener('click',e=>{const b=e.target.closest('button');if(b)noteTab(b.dataset.tab)});
+$('#naBody').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 $('#ntB').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){say(b.dataset.say);return}if(e.target.closest('.nbr'))toast('북마크 상세는 프로토타입 범위 밖이에요')});
 let naK='learn';
 function renderNoteAll(){const fx=naK==='fix',G=fx?NOTE_W[nW].F:NOTE_W[nW].L;$('#naTitle').textContent=fx?'교정받은 표현':'배운 표현';
-  $('#naBody').innerHTML=nWeekRow()+G.map(g=>`<p class="ngl">${nEsc(g[0])}</p><div class="nl">${g[1].map(fx?nFrow:nLrow).join('')}</div>`).join('');
+  const flat=r=>`<div class="nbr"><div class="tx"><span class="en">${nEsc(r[0])}</span><span class="ko">${r[1]}</span></div><button data-say="${nEsc(r[0])}" aria-label="듣기"><img src="${IC.spk24}" alt=""></button></div>`;
+  $('#naBody').innerHTML=nWeekRow()+G.map(g=>`<p class="ngl">${nEsc(g[0])}</p>${fx?`<div class="nl">${g[1].map(nFrow).join('')}</div>`:`<div class="nfl">${g[1].map(flat).join('')}</div>`}`).join('');
   $('#naBody').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{nW+=+b.dataset.wk;renderNoteAll();renderNote();$('#naBody').scrollTop=0});
   $('#naBody').scrollTop=0}
 function openNoteAll(k){naK=k;renderNoteAll();push('noteAll')}
