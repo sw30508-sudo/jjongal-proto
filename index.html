@@ -663,6 +663,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .nfix.lis{gap:3px}.ndot{width:4px;height:4px;border-radius:50%;background:#ff6b2a;animation:ndot 1s infinite}.ndot:nth-child(2){animation-delay:.15s}.ndot:nth-child(3){animation-delay:.3s;margin-right:3px}
 @keyframes ndot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
 .nfix.pop{animation:npop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes npop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.nr.fx .bad,.nr.fx .en{display:flex;align-items:flex-start;gap:6px}.nic{flex:none;width:16px;height:16px;margin-top:3px;display:grid;place-items:center}.nr.fx .ko{padding-left:22px}.nr.fx.done .bad .nic{opacity:.4}
 #noteAll .body{padding-top:calc(var(--top) + 12px)}
 #noteAll .nwk{font-weight:500;font-size:14px;color:#6a7688;margin:0 0 20px}
 #noteAll .ngl{font-weight:600;font-size:14px;color:#4a5568;margin:0 0 8px;display:flex;align-items:center;gap:6px}
@@ -1581,9 +1582,11 @@ const nEsc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'
 const N_CK='<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#10B981"/><path d="M6 10.2L8.7 12.8L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const N_O='<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.25" stroke="#DFDFDF" stroke-width="1.5" fill="none"/></svg>';
 const N_MIC='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="#FF6B2A"/><path d="M3.5 7.5C3.5 10 5.5 12 8 12C10.5 12 12.5 10 12.5 7.5M8 12V14.5" stroke="#FF6B2A" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const N_X='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/></svg>';
+const N_L='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2.5V8.5C4 9.6 4.9 10.5 6 10.5H12.5M12.5 10.5L10 8M12.5 10.5L10 13" stroke="#0B1117" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const N_CKS=N_CK.replace(/width="20" height="20"/,'width="16" height="16"');
 const nLrow=r=>`<div class="nr"><div class="tx"><span class="en">${nEsc(r[0])}</span><span class="ko">${r[1]}</span></div><i class="nst" aria-label="${r[2]?'실전에서 말함':'아직 안 씀'}">${r[2]?N_CK:N_O}</i></div>`;
-const nFrow=r=>{const f=NFX[r[0]];return `<div class="nr fx${f?' done':''}" data-w="${nEsc(r[0])}"><div class="tx"><span class="bad">${nEsc(r[0])}</span><span class="en">${nEsc(r[1])}</span><span class="ko">${r[2]}</span></div>${f?`<span class="nfix ok">${N_CKS}고쳤어요</span>`:`<button class="nfix" data-say="${nEsc(r[1])}">${N_MIC}다시 말해보기</button>`}</div>`};
+const nFrow=r=>{const f=NFX[r[0]];return `<div class="nr fx${f?' done':''}" data-w="${nEsc(r[0])}"><div class="tx"><span class="bad"><i class="nic">${N_X}</i>${nEsc(r[0])}</span><span class="en"><i class="nic">${N_L}</i>${nEsc(r[1])}</span><span class="ko">${r[2]}</span></div>${f?`<span class="nfix ok">${N_CKS}고쳤어요</span>`:`<button class="nfix" data-say="${nEsc(r[1])}">${N_MIC}다시 말해보기</button>`}</div>`};
 const nAll=G=>G.flatMap(g=>g[1]);
 const nFixed=()=>Object.values(NFX).filter(Boolean).length;
 function nFixHd(){const F=nAll(NOTE_F);return `교정받은 표현<em>${F.length}개</em><em class="g">· ${nFixed()}개 고쳤어요</em>`}
