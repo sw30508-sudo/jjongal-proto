@@ -638,7 +638,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .ntw b{font-weight:500;font-size:16px;color:#0b1117}
 .ntsum{display:flex;border:1px solid #dfdfdf;border-radius:16px;padding:16px 0;margin-bottom:24px}
 .ntsum div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid #eee}.ntsum div:last-child{border:0}
-.ntsum b{font-weight:600;font-size:18px;color:#0b1117}.ntsum span{font-weight:500;font-size:12px;color:#6a7688}
+.ntsum b{font-weight:600;font-size:18px;color:#0b1117}.ntsum span{font-weight:500;font-size:12px;color:#6a7688}.ntsum em{font-style:normal;font-weight:600;font-size:11px;color:#10b981}
 .nsec{margin-bottom:24px}
 .nsh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .nsh h4{margin:0;font-weight:600;font-size:16px;color:#4a5568}.nsh h4 em{font-style:normal;color:#ff6b2a;margin-left:6px}
@@ -657,14 +657,14 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .nlk button{display:flex;align-items:center;gap:2px;border:0;background:none;padding:0;font:600 14px/1.4 inherit;font-family:inherit;color:#ff6b2a}
 .nsh h4 em.g{color:#10b981;margin-left:4px}
 .nst{display:grid;place-items:center;flex:none;width:20px;height:20px}
-.nr.fx{flex-direction:column;align-items:stretch;gap:10px}.nr.fx.done .bad{color:#b0b0b0;text-decoration:line-through}
+.nr.fx{flex-direction:column;align-items:stretch;gap:10px;padding:12px 0}.nr.fx.done .bad{color:#b0b0b0;text-decoration:line-through}
 .nfix{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px 0 10px;border-radius:100px;border:1px solid #ff6b2a;background:#fff;color:#ff6b2a;font:600 13px/1 inherit;font-family:inherit}
 .nfix.ok{border:0;background:rgba(16,185,129,.12);color:#10b981;padding:0 10px 0 8px}
 .nfix.lis{gap:3px}.ndot{width:4px;height:4px;border-radius:50%;background:#ff6b2a;animation:ndot 1s infinite}.ndot:nth-child(2){animation-delay:.15s}.ndot:nth-child(3){animation-delay:.3s;margin-right:3px}
 @keyframes ndot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
 .nfix.pop{animation:npop .35s cubic-bezier(.2,1.4,.4,1)}@keyframes npop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
 .nr.fx .bad,.nr.fx .en{display:flex;align-items:flex-start;gap:6px}.nic{flex:none;width:16px;height:16px;margin-top:3px;display:grid;place-items:center}.nr.fx .ko{padding-left:22px}.nr.fx.done .bad .nic{opacity:.4}
-#noteAll .body{padding-top:calc(var(--top) + 12px)}
+#noteAll .body{padding-top:calc(var(--top) + 16px)}
 #noteAll .nwk{font-weight:500;font-size:14px;color:#6a7688;margin:0 0 20px}
 #noteAll .ngl{font-weight:600;font-size:14px;color:#4a5568;margin:0 0 8px;display:flex;align-items:center;gap:6px}
 #noteAll .ngl span{font-weight:500;color:#b0b0b0}
@@ -1081,7 +1081,7 @@ html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
       </ul></section>
       <section data-s="noteAll"><h2>학습 노트 · 모두보기 <small>제안</small></h2><ul>
         <li>학습 리포트는 Figma 학습노트_학습 리포트 그대로예요. '모두보기'를 누르면 그 주의 표현 전체가 오른쪽에서 밀려 들어와요.</li>
-        <li>12/8 퍼소나 검증 후 줄인 버전(Figma 20303:4463): 실전 대화에서 말한 표현 7/12 + 진행 바 + 'Sell me this pen에서 써 보기'(브리핑으로), 배운 표현은 말함=초록 체크/아직=빈 원, 교정은 '다시 말해보기' → 1.8초 듣는 중 → '고쳤어요'(틀린 말 취소선, 제목 개수 올라감).</li><li>모두보기도 같은 표시를 써요. 상황별 묶음은 유지, 주차 줄 대신 'N개 중 M개를 실전에서 말했어요'.</li>
+        <li>12/8 Jinpyo 최종(19949:4566): 요약 = 라벨 위·숫자·초록 '지난주보다 +N', 배운 표현·교정은 깔끔한 목록. 교정 줄은 틀린 말 앞 빨간 X, 고친 말 앞 ↳.</li><li>모두보기는 상황별로 묶은 같은 목록이에요(제 제안).</li>
         <li>표현·교정 문장은 샘플이에요. 지난 주 화살표와 북마크 칩은 범위 밖 토스트예요.</li>
       </ul></section>
       <section data-s="history"><h2>히스토리 · 대화 기록</h2><ul>
@@ -1585,28 +1585,20 @@ const N_MIC='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x
 const N_X='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/></svg>';
 const N_L='<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 2.5V8.5C4 9.6 4.9 10.5 6 10.5H12.5M12.5 10.5L10 8M12.5 10.5L10 13" stroke="#0B1117" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const N_CKS=N_CK.replace(/width="20" height="20"/,'width="16" height="16"');
-const nLrow=r=>`<div class="nr"><div class="tx"><span class="en">${nEsc(r[0])}</span><span class="ko">${r[1]}</span></div><i class="nst" aria-label="${r[2]?'실전에서 말함':'아직 안 씀'}">${r[2]?N_CK:N_O}</i></div>`;
-const nFrow=r=>{const f=NFX[r[0]];return `<div class="nr fx${f?' done':''}" data-w="${nEsc(r[0])}"><div class="tx"><span class="bad"><i class="nic">${N_X}</i>${nEsc(r[0])}</span><span class="en"><i class="nic">${N_L}</i>${nEsc(r[1])}</span><span class="ko">${r[2]}</span></div>${f?`<span class="nfix ok">${N_CKS}고쳤어요</span>`:`<button class="nfix" data-say="${nEsc(r[1])}">${N_MIC}다시 말해보기</button>`}</div>`};
+const nLrow=r=>`<div class="nr"><div class="tx"><span class="en">${nEsc(r[0])}</span><span class="ko">${r[1]}</span></div></div>`;
+const nFrow=r=>`<div class="nr fx"><div class="tx"><span class="bad"><i class="nic">${N_X}</i>${nEsc(r[0])}</span><span class="en"><i class="nic">${N_L}</i>${nEsc(r[1])}</span><span class="ko">${r[2]}</span></div></div>`;
 const nAll=G=>G.flatMap(g=>g[1]);
 const nFixed=()=>Object.values(NFX).filter(Boolean).length;
-function nFixHd(){const F=nAll(NOTE_F);return `교정받은 표현<em>${F.length}개</em><em class="g">· ${nFixed()}개 고쳤어요</em>`}
-function renderNote(){const L=nAll(NOTE_L),F=nAll(NOTE_F),u=L.filter(r=>r[2]).length;
+function renderNote(){const L=nAll(NOTE_L),F=nAll(NOTE_F);
   $('#ntS').innerHTML=`<div class="ntw"><button class="pv" id="ntPrev" aria-label="지난 주"><i></i></button><b>2026년 12월 1주차</b><button class="nx" disabled aria-label="다음 주"><i></i></button></div>
-  <div class="nhero"><p>이번 주 실전 대화에서 말한 표현</p><div class="nn"><b>${u}</b><span>/ ${L.length}개</span></div><div class="nbar"><i style="width:${u/L.length*100}%"></i></div><div class="nlk"><span>${L.length-u}개 남았어요</span><button id="ntGo">Sell me this pen에서 써 보기<img src="${IC.arrowO}" width="16" height="16" alt=""></button></div></div>
+  <div class="ntsum">${[['실전 대화','7번','+2'],['미션 성공','5번','+1'],['힌트 없이 말하기','72%','+3%']].map(([l,v,d])=>`<div><span>${l}</span><b>${v}</b><em>지난주보다 ${d}</em></div>`).join('')}</div>
   <div class="nsec"><div class="nsh"><h4>이번 주 배운 표현<em>${L.length}개</em></h4><button class="more" data-na="learn">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${[L[0],L[1],L[3]].map(nLrow).join('')}</div></div>
-  <div class="nsec"><div class="nsh"><h4 id="ntFh">${nFixHd()}</h4><button class="more" data-na="fix">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${F.slice(0,3).map(nFrow).join('')}</div></div>`;
+  <div class="nsec"><div class="nsh"><h4>교정받은 표현<em>${F.length}개</em></h4><button class="more" data-na="fix">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${F.slice(0,3).map(nFrow).join('')}</div></div>`;
   $('#ntPrev').onclick=()=>toast('지난 주 리포트는 프로토타입 범위 밖이에요');
-  $('#ntGo').onclick=()=>{ctx={id:'s12'};fillBrief(byId.s12);push('brief')};
   $('#ntS').querySelectorAll('[data-na]').forEach(b=>b.onclick=()=>openNoteAll(b.dataset.na))}
-function openNoteAll(k){const fx=k==='fix',G=fx?NOTE_F:NOTE_L,A=nAll(G);$('#naTitle').textContent=fx?'교정받은 표현':'이번 주 배운 표현';
-  const sub=fx?`<span id="naSub">${A.length}개 중 ${nFixed()}개 고쳤어요</span>`:`${A.length}개 중 ${A.filter(r=>r[2]).length}개를 실전에서 말했어요`;
-  $('#naBody').innerHTML=`<p class="nwk">${sub}</p>`+G.map(g=>`<p class="ngl">${nEsc(g[0])}</p><div class="nl">${g[1].map(fx?nFrow:nLrow).join('')}</div>`).join('');
+function openNoteAll(k){const fx=k==='fix',G=fx?NOTE_F:NOTE_L;$('#naTitle').textContent=fx?'교정받은 표현':'이번 주 배운 표현';
+  $('#naBody').innerHTML=G.map(g=>`<p class="ngl">${nEsc(g[0])}</p><div class="nl">${g[1].map(fx?nFrow:nLrow).join('')}</div>`).join('');
   $('#naBody').scrollTop=0;push('noteAll')}
-function nFixTap(e){const b=e.target.closest('button.nfix');if(!b||b.classList.contains('lis'))return;const row=b.closest('.nr');say(b.dataset.say);
-  b.classList.add('lis');b.innerHTML='<i class="ndot"></i><i class="ndot"></i><i class="ndot"></i>듣는 중';
-  setTimeout(()=>{NFX[row.dataset.w]=true;document.querySelectorAll(`.nr.fx[data-w="${CSS.escape(row.dataset.w)}"]`).forEach(r=>{r.classList.add('done');const x=r.querySelector('.nfix');x.outerHTML=`<span class="nfix ok pop">${N_CKS}고쳤어요</span>`});
-    const h=$('#ntFh');if(h)h.innerHTML=nFixHd();const ns=$('#naSub');if(ns)ns.textContent=`${nAll(NOTE_F).length}개 중 ${nFixed()}개 고쳤어요`;toast('잘했어요! 고친 표현으로 바꿨어요')},1800)}
-$('#naBody').addEventListener('click',nFixTap);$('#ntS').addEventListener('click',nFixTap);
 $('#ntBm').onclick=()=>toast('북마크는 프로토타입 범위 밖이에요');
 $('#gnb').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;$('#gnb').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);const i=x.querySelector('img');if(i.dataset.on)i.src=on?i.dataset.on:i.dataset.off});$('#ftk').hidden=t!=='프리토크';const nt=$('#note');nt.hidden=t!=='학습노트';if(t==='학습노트'){renderNote();$('#ntS').scrollTop=0}const my=$('#myp');my.hidden=t!=='마이페이지';my.classList.remove('show');if(t==='마이페이지'){$('#myp .mps').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>my.classList.add('show')))}});
 $('#mGear').onclick=()=>push('settings');
