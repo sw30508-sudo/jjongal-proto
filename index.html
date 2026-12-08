@@ -258,7 +258,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 .bub b{font-weight:500;font-size:16px;line-height:1.4}
 .bub span{font-size:13px;line-height:1.2}
 .nm .bub{background:#f3f3f3;align-self:flex-start}
-.nm .bub b{color:#0b1117}.nm .bub .kc{font-style:normal;color:#c2c2c2;transition:color .35s ease-out}.nm .bub.kgo .kc{color:#0b1117}.nm .bub span{color:#6a7688}
+.nm .bub b{color:#0b1117}.nm .bub .kc{font-style:normal;color:#c2c2c2;transition:color .2s ease-out}.nm .bub.kgo .kc{color:#0b1117}.nm .bub span{color:#6a7688}
 .mm,.qrow{display:flex;gap:4px;align-items:flex-end;justify-content:flex-end}
 .mm .bub{background:#ef6d1d}.mm .bub b{color:#fff}.mm .bub span{color:#fff}
 .ibm{width:24px;height:24px;flex:none;display:grid;place-items:center}
@@ -1344,7 +1344,7 @@ const pT=(f,ms)=>{const g=PG;setTimeout(()=>{if(g===PG)f()},ms)};
 function pAdd(html,ns){const c=$('#pChat');c.insertAdjacentHTML('beforeend',html);const el=c.lastElementChild;const sc=$('#pScroll');if(!ns)requestAnimationFrame(()=>sc.scrollTo({top:sc.scrollHeight,behavior:'smooth'}));return el}
 const CH=22;const jmDur=t=>[...t].length*CH+260;
 const jmH=t=>{let k=0;const p=[...t].map(c=>c==='\n'||c===' '?c:`<i style="animation-delay:${180+(k++)*CH}ms">${esc(c)}</i>`).join('');return `<div class="jm"><img src="${IMG.jjav}" alt="쫑알이"><p aria-label="${esc(t)}">${p}</p></div>`};
-const nmH=n=>`<div class="nm"><div class="bub kara"><b class="ln">${(()=>{let t=200;return [...n[0]].map(c=>{const d=t;t+=c===' '?80:58;return c===' '?' ':`<i class="kc" style="transition-delay:${d}ms">${esc(c)}</i>`}).join('')})()}</b><span>${esc(n[1])}</span></div></div>`;
+const nmH=n=>`<div class="nm"><div class="bub kara"><b class="ln">${(()=>{let t=100;return [...n[0]].map(c=>{const d=t;t+=c===' '?36:26;return c===' '?' ':`<i class="kc" style="transition-delay:${d}ms">${esc(c)}</i>`}).join('')})()}</b><span>${esc(n[1])}</span></div></div>`;
 const bmB=()=>`<button class="ibm" data-bm aria-label="북마크"><img src="${IC.bm}" alt=""></button>`;
 const mmH=(en,ko)=>`<div class="mm">${bmB()}<div class="bub"><b>${esc(en)}</b><span>${esc(ko)}</span></div></div>`;
 function openPrac(){retryBack=null;
