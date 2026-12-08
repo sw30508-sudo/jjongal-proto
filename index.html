@@ -1354,7 +1354,7 @@ function openPrac(){retryBack=null;
 }
 function pStep(first){
   const q=pst.steps[pst.i];const d=first?350:0;
-  const g=q.guide?jmDur(q.guide):0;if(q.guide)pT(()=>pAdd(jmH(q.guide)),d+150);pT(()=>{const nb=pAdd(nmH(q.npc)).querySelector('.bub');pT(()=>{say(q.npc[0]);nb.classList.add('kgo')},250);if(q.tip){pT(()=>pAdd(jmH(q.tip)),1000);pT(()=>pCard(q),1000+jmDur(q.tip)+150)}else pT(()=>pCard(q),1000)},d+(q.guide?150+g+150:150));
+  const g=q.guide?jmDur(q.guide):0;if(q.guide)pT(()=>pAdd(jmH(q.guide)),d+150);pT(()=>{const nb=pAdd(nmH(q.npc)).querySelector('.bub');pT(()=>{say(q.npc[0]);nb.classList.add('kgo')},250);pT(()=>pCard(q),1000)},d+(q.guide?150+g+150:150));
 }
 function pCard(q){
   const typ={mc:'객관식',words:'단어 맞추기',type:'빈칸 채우기',speak:'따라 말하기'}[q.type];
@@ -1412,8 +1412,9 @@ document.addEventListener('keydown',e=>{let fn=null;if(screen==='prac'&&pst&&pst
 function pDone(row,q,ms){
   pT(()=>{row.querySelector('.qc').classList.add('out');pT(()=>{const m=document.createElement('div');m.innerHTML=mmH(q.full,q.ko);row.replaceWith(m.firstElementChild);
     pst.i++;$('#pProg').style.width=(pst.i/pst.steps.length*100)+'%';
-    if(pst.i<pst.steps.length)pT(()=>pStep(),450);
-    else{pT(()=>{const sc=$('#pScroll');sc.style.paddingBottom='calc(var(--pb) + 113px)';pAdd(jmH(pst.end))},600);pT(()=>$('#pFoot').classList.add('on'),600+jmDur(pst.end))}},220)},ms);
+    const tp=q.tip?'정답이에요!\n'+q.tip:'';if(tp)pT(()=>pAdd(jmH(tp)),450);const tw=tp?450+jmDur(tp)+700:0;
+    if(pst.i<pst.steps.length)pT(()=>pStep(),tw+450);
+    else{pT(()=>{const sc=$('#pScroll');sc.style.paddingBottom='calc(var(--pb) + 113px)';pAdd(jmH(pst.end))},tw+600);pT(()=>$('#pFoot').classList.add('on'),tw+600+jmDur(pst.end))}},220)},ms);
 }
 $('#pChat').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;const on=!b.classList.contains('on');b.classList.toggle('on',on);b.querySelector('img').src=on?IC.bmOn:IC.bm;toast(on?'학습노트에 저장했어요':'북마크를 해제했어요')});
 const pSh=on=>{$('#pSheet').classList.toggle('on',on);$('#pDim').classList.toggle('on',on)};
