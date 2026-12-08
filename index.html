@@ -979,7 +979,7 @@ html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
     <div class="ctrl">
       <div class="row"><span>사용자</span><div class="seg" id="sUser"><button aria-pressed="true" data-v="old">기존 사용자</button><button aria-pressed="false" data-v="new">신규 첫날</button></div></div>
       <div class="row"><span>요금제</span><div class="seg" id="sPlan"><button aria-pressed="false" data-v="free">무료</button><button aria-pressed="false" data-v="lite">Lite</button><button aria-pressed="true" data-v="std">Standard</button></div></div>
-      <div class="row" id="rLeft" hidden><span>남은 실전</span><div class="seg" id="sLeft"></div></div>
+      <div class="row" id="rLeft"><span>남은 실전</span><div class="seg" id="sLeft"></div></div>
       <div class="row"><span>상태</span><button class="pbtn" id="cReset">처음부터</button><button class="pbtn" id="cTime">실전 남은 시간 10초로</button><button class="pbtn" id="cStreak">연속학습 연출 보기</button></div>
     </div>
     <div class="spec" id="spec">
@@ -1435,7 +1435,7 @@ function plState(){if(PL.plan==='free')return PL.free>0?{h:`무료 실전 2번 �
   if(PL.plan==='lite')return PL.month>0?{h:`이번 달 남은 실전 ${PL.month}회`}:PL.today>0?{h:'오늘 남은 실전 1회'}:{h:'내일 다시 열려요',lock:'lite'};return{h:''}}
 function renderPFoot(){const S=plState();$('#pQh').textContent=S.h;$('#pQh').hidden=!S.h;$('#pGo').classList.toggle('lock',!!S.lock);$('#pGo').setAttribute('aria-label',S.lock?'실전 대화하기, 잠김':'실전 대화하기');
   if($('#pFoot').classList.contains('on'))$('#pScroll').style.paddingBottom=`calc(var(--pb) + ${S.h?136:113}px)`}
-function renderLeft(){const L=LEFTS[PL.plan];$('#rLeft').hidden=!L;if(!L)return;const cur=PL.plan==='free'?String(PL.free):PL.month>0?'m':PL.today>0?'t':'0';
+function renderLeft(){const L=LEFTS[PL.plan];if(!L){$('#sLeft').innerHTML='<button aria-pressed="true" disabled>무제한</button>';return}const cur=PL.plan==='free'?String(PL.free):PL.month>0?'m':PL.today>0?'t':'0';
   $('#sLeft').innerHTML=L.map(x=>`<button aria-pressed="${x[0]===cur}" data-v="${x[0]}">${x[1]}</button>`).join('');seg('#sLeft',v=>{L.find(x=>x[0]===v)[2]();renderPFoot()})}
 function useCredit(){if(PL.plan==='free')PL.free=Math.max(0,PL.free-1);else if(PL.plan==='lite'){if(PL.month>0)PL.month--;else PL.today=0}renderLeft();renderPFoot()}
 function pLock(on){$('#pLock').classList.toggle('on',!!on);$('#pLDim').classList.toggle('on',!!on);if(!on)return;const f=on==='free';
