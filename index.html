@@ -624,7 +624,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 #play .lctl{transition:opacity .2s ease-out .26s,transform .3s cubic-bezier(.2,0,0,1) .26s}
 #play.typing .lctl{transform:translateY(40px);opacity:0;transition:opacity .1s,transform .15s}
 #note{position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;z-index:21}#note[hidden]{display:none}
-#note .nth{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 44px);background:#fff;z-index:2}
+#note .sbar .t{color:#0b1117}#note .nth{position:absolute;left:0;right:0;top:0;height:calc(var(--top) + 44px);background:#fff;z-index:2}
 #note .nth h1{position:absolute;left:20px;top:calc(var(--top) - 41px);margin:0;font-weight:700;font-size:22px;line-height:1.2;color:#0b1117}
 #note .ntc{position:absolute;left:20px;top:calc(var(--top) + 4px);display:flex;gap:8px}
 #note .ntc button{height:36px;padding:0 16px;border-radius:100px;background:rgba(0,0,0,.08);color:#6a7688;font-weight:500;font-size:16px;line-height:normal;font-family:inherit;border:0}
@@ -1598,7 +1598,7 @@ function openNoteAll(k){const fx=k==='fix',G=fx?NOTE_F:NOTE_L;$('#naTitle').text
   $('#naBody').innerHTML=G.map(g=>`<p class="ngl">${nEsc(g[0])}</p><div class="nl">${g[1].map(fx?nFrow:nLrow).join('')}</div>`).join('');
   $('#naBody').scrollTop=0;push('noteAll')}
 
-$('#gnb').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;$('#gnb').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);const i=x.querySelector('img');if(i.dataset.on)i.src=on?i.dataset.on:i.dataset.off});$('#ftk').hidden=t!=='프리토크';const nt=$('#note');nt.hidden=t!=='학습노트';if(t==='학습노트'){renderNote();noteTab('r')}const my=$('#myp');my.hidden=t!=='마이페이지';my.classList.remove('show');if(t==='마이페이지'){$('#myp .mps').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>my.classList.add('show')))}});
+$('#gnb').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;$('#gnb').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);const i=x.querySelector('img');if(i.dataset.on)i.src=on?i.dataset.on:i.dataset.off});$('#ftk').hidden=t!=='프리토크';const nt=$('#note');nt.hidden=t!=='학습노트';$('#home>.tbar').style.visibility=t==='홈'?'':'hidden';if(t==='학습노트'){renderNote();noteTab('r')}const my=$('#myp');my.hidden=t!=='마이페이지';my.classList.remove('show');if(t==='마이페이지'){$('#myp .mps').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>my.classList.add('show')))}});
 $('#mGear').onclick=()=>push('settings');
 // streak calendar page: header state follows today's progress, calendar marks streak days
 let scM=null;function scDays(){const t=new Date();t.setHours(0,0,0,0);const S=new Set();const n=st.streak||0;for(let k=0;k<n;k++){const d=new Date(t);d.setDate(t.getDate()-k-(st.lit?0:1));S.add(d.toDateString())}return S}
