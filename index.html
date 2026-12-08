@@ -633,7 +633,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,"Pretendard
 #note .nts[hidden]{display:none}#note .nts::-webkit-scrollbar{display:none}
 #note #ntB{padding:calc(var(--top) + 60px) 20px calc(var(--gnb) + 20px)}
 .ntw{display:flex;align-items:center;justify-content:space-between;margin:0 -2px 16px -6px;height:24px}
-.ntw button{width:24px;height:24px;border:0;background:none;padding:0;display:block}.ntw button img{display:block;width:24px;height:24px}.ntw button.nx img{transform:scaleX(-1)}
+.ntw button{width:24px;height:24px;border:0;background:none;padding:0;display:block}.ntw button img{display:block;width:24px;height:24px}.ntw button.nx img{transform:scaleX(-1)}.ntw button:disabled{opacity:.35}
 .ntw b{font-weight:500;font-size:16px;line-height:normal;color:#0b1117}
 .ntsum{display:flex;align-items:flex-start;border:1px solid #dfdfdf;border-radius:16px;padding:16px 0;margin-bottom:24px;line-height:normal;white-space:nowrap}
 .ntsum div{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid #eee}.ntsum div:last-child{border:0}
@@ -1566,6 +1566,12 @@ const NOTE_F=[['팔찌 구매 거절하기',[['I no want this bracelet.',"I don'
  ['해고 당하지 않기',[['I work here since five years.',"I've worked here for five years.",'여기서 5년째 일하고 있어요.',0]]],
  ['Sell me this pen',[['This pen is very convenience.','This pen is very convenient.','이 펜은 정말 편리해요.',0]]],
  ['술잔 거절하기',[["I can't drink because tomorrow meeting.","I can't drink. I have a meeting tomorrow.",'못 마셔요. 내일 회의가 있어요.',1]]]];
+const NOTE_W=[{n:'2026년 12월 1주차',L:NOTE_L,F:NOTE_F,sum:[['7번','+2'],['5번','+1'],['72%','+3%']]},
+ {n:'2026년 11월 4주차',L:[['공항 택시 바가지 따지기',[['Please use the meter.','미터기 켜 주세요.',1],["That's not the price we agreed on.",'처음 말한 가격이랑 달라요.',1],['Can I get a receipt?','영수증 주세요.',0]]],['호텔 방 업그레이드 받아내기',[['Is there any room with a view?','전망 좋은 방 있어요?',1],["It's our anniversary.",'오늘 저희 기념일이에요.',0],['Could you check again, please?','한 번만 더 확인해 주시겠어요?',1]]]],
+  F:[['공항 택시 바가지 따지기',[['Why so much expensive?','Why is it so expensive?','왜 이렇게 비싸요?',1]]],['호텔 방 업그레이드 받아내기',[['I want room more big.',"I'd like a bigger room.",'더 큰 방으로 주세요.',0],['Is possible upgrade?','Is an upgrade possible?','업그레이드 되나요?',1]]]],sum:[['5번','+1'],['4번','+2'],['69%','+5%']]},
+ {n:'2026년 11월 3주차',L:[['레스토랑 주문 실수 바로잡기',[['This is not what I ordered.','이거 제가 주문한 게 아니에요.',1],['I ordered the pasta.','저는 파스타 시켰어요.',1]]],['회의에서 내 의견 말하기',[['Can I add something?','제가 하나 덧붙여도 될까요?',1],['I see it a bit differently.','저는 조금 다르게 봐요.',0],["Let's try it for a week.",'일주일만 해 봐요.',0]]]],
+  F:[['레스토랑 주문 실수 바로잡기',[['I not order this.',"I didn't order this.",'이거 안 시켰어요.',0]]],['회의에서 내 의견 말하기',[['I am agree with you.','I agree with you.','당신 말에 동의해요.',1]]]],sum:[['4번','+1'],['3번','+1'],['64%','+2%']]}];
+let nW=0;
 const NFX={};NOTE_F.forEach(g=>g[1].forEach(r=>{NFX[r[0]]=!!r[3]}));
 const nEsc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const N_CK='<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#10B981"/><path d="M6 10.2L8.7 12.8L14 7.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1582,23 +1588,27 @@ const N_TRI='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/200
 const NOTE_RL=[["I'm just looking, thanks.",'그냥 구경하는 중이에요.'],['Please take it off.','이거 빼 주세요.'],['Give me one more chance.','한 번만 더 기회를 주세요.']];
 const NOTE_RF=[0,1,2].map(()=>['I no want this bracelet.',"I don't want this bracelet, thanks.",'괜찮아요. 관심 없어요.']);
 const NOTE_BM=[["I'm just looking, thanks.",'그냥 구경하는 중이에요.'],['Please take it off.','이거 빼 주세요.'],["I said no. I'm leaving now.",'싫다고 했어요. 이제 갈게요.'],['This pen saves you time.','이 펜이 시간을 아껴 줘요.'],['Give me one more chance.','한 번만 더 기회를 주세요.'],['I can fix this by Friday.','금요일까지 해결할 수 있어요.'],["I'll pass this round.",'이번 잔은 넘길게요.'],['I have an early meeting.','내일 아침 일찍 회의가 있어요.'],['Maybe next time.','다음에 할게요.']];
-function renderNote(){
-  $('#ntS').innerHTML=`<div class="ntw"><button class="pv" id="ntPrev" aria-label="지난 주"><img src="${N_TRI}" alt=""></button><b>2026년 12월 1주차</b><button class="nx" id="ntNext" aria-label="다음 주"><img src="${N_TRI}" alt=""></button></div>
-  <div class="ntsum">${[['실전 대화','7번','+2'],['미션 성공','5번','+1'],['힌트 없이 말하기','72%','+3%']].map(([l,v,d])=>`<div><span>${l}</span><b>${v}</b><em>지난주보다 ${d}</em></div>`).join('')}</div>
-  <div class="nsec"><div class="nsh"><h4>이번 주 배운 표현<em>12개</em></h4><button class="more" data-na="learn">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${NOTE_RL.map(nLrow).join('')}</div></div>
-  <div class="nsec"><div class="nsh"><h4>교정받은 표현<em>5개</em></h4><button class="more" data-na="fix">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${NOTE_RF.map(nFrow).join('')}</div></div>`;
-  $('#ntPrev').onclick=$('#ntNext').onclick=()=>toast('다른 주 리포트는 프로토타입 범위 밖이에요');
+const nWeekRow=()=>`<div class="ntw"><button class="pv" data-wk="1" aria-label="지난 주"${nW>=NOTE_W.length-1?' disabled':''}><img src="${N_TRI}" alt=""></button><b>${NOTE_W[nW].n}</b><button class="nx" data-wk="-1" aria-label="다음 주"${nW<=0?' disabled':''}><img src="${N_TRI}" alt=""></button></div>`;
+function renderNote(){const W=NOTE_W[nW],cur=nW===0,lab=cur?'이번 주 배운 표현':'배운 표현',nL=nAll(W.L).length+(cur?4:0),nF=nAll(W.F).length+(cur?0:0);
+  $('#ntS').innerHTML=`${nWeekRow()}
+  <div class="ntsum">${['실전 대화','미션 성공','힌트 없이 말하기'].map((l,i)=>{const [v,d]=W.sum[i];return `<div><span>${l}</span><b>${v}</b><em>${d?(d==='첫 주'?'첫 주':'지난주보다 '+d):'&nbsp;'}</em></div>`}).join('')}</div>
+  <div class="nsec"><div class="nsh"><h4>${lab}<em>${cur?12:nL}개</em></h4><button class="more" data-na="learn">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${(cur?NOTE_RL:nAll(W.L).slice(0,3)).map(nLrow).join('')}</div></div>
+  <div class="nsec"><div class="nsh"><h4>교정받은 표현<em>${cur?5:nF}개</em></h4><button class="more" data-na="fix">모두보기<img src="${IC.arrow}" width="16" height="16" alt=""></button></div><div class="nl">${(cur?NOTE_RF:nAll(W.F).slice(0,3)).map(nFrow).join('')}</div></div>`;
+  $('#ntS').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{nW+=+b.dataset.wk;const y=$('#ntS').scrollTop;renderNote();$('#ntS').scrollTop=0});
   $('#ntS').querySelectorAll('[data-na]').forEach(b=>b.onclick=()=>openNoteAll(b.dataset.na));
   $('#ntB').innerHTML=`<div class="nbk"><div><b>999</b><span>개 보관중</span></div><button id="ntMg">관리</button></div><div class="nbl">${NOTE_BM.map(r=>`<div class="nbr"><div class="tx"><span class="en">${nEsc(r[0])}</span><span class="ko">${r[1]}</span></div><button data-say="${nEsc(r[0])}" aria-label="듣기"><img src="${IC.spk24}" alt=""></button></div>`).join('')}</div>`;
   $('#ntMg').onclick=()=>toast('북마크 관리는 프로토타입 범위 밖이에요')}
 function noteTab(t){$('#ntC').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('#ntS').hidden=t!=='r';$('#ntB').hidden=t!=='b';(t==='r'?$('#ntS'):$('#ntB')).scrollTop=0}
 $('#ntC').addEventListener('click',e=>{const b=e.target.closest('button');if(b)noteTab(b.dataset.tab)});
 $('#ntB').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){say(b.dataset.say);return}if(e.target.closest('.nbr'))toast('북마크 상세는 프로토타입 범위 밖이에요')});
-function openNoteAll(k){const fx=k==='fix',G=fx?NOTE_F:NOTE_L;$('#naTitle').textContent=fx?'교정받은 표현':'이번 주 배운 표현';
-  $('#naBody').innerHTML=G.map(g=>`<p class="ngl">${nEsc(g[0])}</p><div class="nl">${g[1].map(fx?nFrow:nLrow).join('')}</div>`).join('');
-  $('#naBody').scrollTop=0;push('noteAll')}
+let naK='learn';
+function renderNoteAll(){const fx=naK==='fix',G=fx?NOTE_W[nW].F:NOTE_W[nW].L;$('#naTitle').textContent=fx?'교정받은 표현':'배운 표현';
+  $('#naBody').innerHTML=nWeekRow()+G.map(g=>`<p class="ngl">${nEsc(g[0])}</p><div class="nl">${g[1].map(fx?nFrow:nLrow).join('')}</div>`).join('');
+  $('#naBody').querySelectorAll('[data-wk]').forEach(b=>b.onclick=()=>{nW+=+b.dataset.wk;renderNoteAll();renderNote();$('#naBody').scrollTop=0});
+  $('#naBody').scrollTop=0}
+function openNoteAll(k){naK=k;renderNoteAll();push('noteAll')}
 
-$('#gnb').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;const wasNote=!$('#note').hidden;$('#gnb').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);const i=x.querySelector('img');if(i.dataset.on)i.src=on?i.dataset.on:i.dataset.off});$('#ftk').hidden=t!=='프리토크';const nt=$('#note');nt.hidden=t!=='학습노트';$('#home>.tbar').style.visibility=t==='홈'?'':'hidden';if(t==='학습노트'){if(wasNote)noteTab($('#ntS').hidden?'r':'b');else{renderNote();noteTab('r')}}const my=$('#myp');my.hidden=t!=='마이페이지';my.classList.remove('show');if(t==='마이페이지'){$('#myp .mps').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>my.classList.add('show')))}});
+$('#gnb').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;const wasNote=!$('#note').hidden;$('#gnb').querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);const i=x.querySelector('img');if(i.dataset.on)i.src=on?i.dataset.on:i.dataset.off});$('#ftk').hidden=t!=='프리토크';const nt=$('#note');nt.hidden=t!=='학습노트';$('#home>.tbar').style.visibility=t==='홈'?'':'hidden';if(t==='학습노트'){if(wasNote)noteTab($('#ntS').hidden?'r':'b');else{nW=0;renderNote();noteTab('r')}}const my=$('#myp');my.hidden=t!=='마이페이지';my.classList.remove('show');if(t==='마이페이지'){$('#myp .mps').scrollTop=0;requestAnimationFrame(()=>requestAnimationFrame(()=>my.classList.add('show')))}});
 $('#mGear').onclick=()=>push('settings');
 // streak calendar page: header state follows today's progress, calendar marks streak days
 let scM=null;function scDays(){const t=new Date();t.setHours(0,0,0,0);const S=new Set();const n=st.streak||0;for(let k=0;k<n;k++){const d=new Date(t);d.setDate(t.getDate()-k-(st.lit?0:1));S.add(d.toDateString())}return S}
